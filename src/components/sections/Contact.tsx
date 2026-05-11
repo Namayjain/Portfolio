@@ -17,7 +17,7 @@ export const Contact = () => {
           className="max-w-2xl mx-auto"
         >
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
-            Let&apos;s Work <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-500">Together</span>
+            Let&apos;s Work <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-600">Together</span>
           </h2>
           <p className="text-muted-foreground mb-12 text-lg">
             Whether you have an idea for a project or just want to chat, feel free to reach out. 
@@ -34,7 +34,7 @@ export const Contact = () => {
             </a>
             
             <a
-              href="https://drive.google.com/file/d/1ro--KBPtJTNNrH3h6S30yTIk5fCiykDU/view?usp=sharing"
+              href="https://drive.google.com/file/d/1Z-Ffg1VA1jsu5epPBpP9l5zvNH0AtfN_/view?usp=sharing"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-3 px-6 py-4 bg-primary text-primary-foreground rounded-2xl hover:scale-105 transition-transform w-full sm:w-auto min-w-[200px] justify-center"
