@@ -5,10 +5,10 @@ import { Section } from "@/components/ui/Section";
 export const About = () => {
   return (
     <Section id="about">
-      <div className="grid md:grid-cols-2 gap-12 items-center">
+      <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
         <div className="space-y-6">
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
-            About <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-500">Me</span>
+            About <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-600">Me</span>
           </h2>
           <div className="space-y-4 text-lg text-muted-foreground leading-relaxed">
             <p>
@@ -27,14 +27,6 @@ export const About = () => {
               scalable, and intuitive experiences.
             </p>
           </div>
-        </div>
-        
-        {/* Decorative Element / Portrait placeholder */}
-        <div className="relative aspect-square md:aspect-auto md:h-[500px] w-full rounded-3xl overflow-hidden bg-white/5 border border-white/10 flex items-center justify-center">
-          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent opacity-50" />
-          {/* We can place an image here later if needed, otherwise it remains a sleek geometric element */}
-          <div className="w-32 h-32 md:w-64 md:h-64 rounded-full border border-white/20 bg-white/5 animate-pulse" style={{ animationDuration: "3s" }} />
-          <div className="absolute w-40 h-40 md:w-80 md:h-80 rounded-full border border-white/5" />
         </div>
       </div>
     </Section>

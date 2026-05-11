@@ -48,6 +48,17 @@ const projects = [
     className: "md:col-span-2 lg:col-span-2", // Large Bento box
     color: "from-emerald-500/20 to-teal-500/20",
   },
+  {
+    title: "Coal City Construction",
+    description: "A modern real estate platform using Next.js and Supabase. Features property listings, upcoming projects, and a responsive admin dashboard with dynamic property details.",
+    stack: ["Next.js", "Supabase", "Property Management"],
+    liveUrl: "https://coal-city-construction.vercel.app/",
+    videoUrl: null,
+    githubUrl: null,
+    className: "md:col-span-3 lg:col-span-3",
+    color: "from-orange-500/20 to-amber-500/20",
+    iframeAllowed: false,
+  },
 ];
 
 const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: number }) => {
@@ -70,17 +81,17 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
       {/* Background Visuals / Iframe Preview */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-background">
         <div className={cn("absolute inset-0 bg-gradient-to-br opacity-50 mix-blend-screen transition-opacity duration-700", project.color, isHovered ? "opacity-20" : "opacity-50")} />
-        
-        {/* Live Preview Iframe (renders on hover if liveUrl exists) */}
-        {project.liveUrl && (
+
+        {/* Live Preview Iframe (renders on hover if liveUrl exists and iframe is allowed) */}
+        {project.liveUrl && project.iframeAllowed !== false && (
           <div className={cn(
             "absolute inset-0 transition-all duration-700 w-full h-full transform origin-top",
             isHovered ? "scale-100 opacity-60" : "scale-110 opacity-0"
           )}>
             {/* We mount the iframe only if hovered once, or lazy load it. For UX, mounting on hover is heavy, so we mount and hide. */}
-            <iframe 
-              src={project.liveUrl} 
-              className="w-[150%] h-[150%] origin-top-left scale-[0.66] pointer-events-none" 
+            <iframe
+              src={project.liveUrl}
+              className="w-[150%] h-[150%] origin-top-left scale-[0.66] pointer-events-none"
               tabIndex={-1}
               aria-hidden="true"
             />
@@ -88,8 +99,8 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
           </div>
         )}
-        
-        {!project.liveUrl && (
+
+        {(!project.liveUrl || project.iframeAllowed === false) && (
           <div className="absolute inset-0 flex items-center justify-center opacity-30">
             <FaGithub className="w-32 h-32 text-white/10" />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
@@ -105,7 +116,7 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
             {project.description}
           </p>
         </div>
-        
+
         <div className="flex flex-wrap gap-2 mt-auto">
           {project.stack.map((tech) => (
             <span
@@ -164,7 +175,7 @@ export const Projects = () => {
             Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-600">Projects</span>
           </h2>
           <p className="text-muted-foreground max-w-xl">
-            A selection of modern web applications showcasing full-stack capabilities, 
+            A selection of modern web applications showcasing full-stack capabilities,
             built with focus on design and performance.
           </p>
         </div>
