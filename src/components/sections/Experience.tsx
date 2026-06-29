@@ -7,7 +7,7 @@ const experiences = [
   {
     role: "Trainee Software Developer",
     company: "SkyEdge Technologies",
-    date: "07/2025 – Present",
+    date: "07/2025 – 06/2026",
     type: "Remote",
     description: "Developing and maintaining modern web applications, implementing scalable architecture and responsive user interfaces.",
   },

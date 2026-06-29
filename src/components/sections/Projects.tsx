@@ -1,7 +1,7 @@
 "use client";
 
 import { Section } from "@/components/ui/Section";
-import { motion } from "framer-motion";
+import { motion, Reorder } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { FaGithub, FaYoutube } from "react-icons/fa";
 import { useState } from "react";
@@ -65,15 +65,20 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <motion.div
+    <Reorder.Item
+      value={project}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      transition={{ 
+        opacity: { duration: 0.5, delay: index * 0.1 },
+        y: { duration: 0.5, delay: index * 0.1 },
+        layout: { type: "spring", bounce: 0, duration: 0.3 }
+      }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        "group relative flex flex-col justify-end overflow-hidden rounded-3xl bg-white/[0.02] border border-white/10 min-h-[350px] transition-all duration-500",
+        "group relative flex flex-col justify-end overflow-hidden rounded-3xl bg-white/[0.02] border border-white/10 min-h-[350px] transition-colors transition-shadow duration-500 cursor-grab active:cursor-grabbing",
         project.className,
         isHovered && "border-purple-500/40 shadow-[0_0_40px_rgba(147,51,234,0.15)]"
       )}
@@ -162,11 +167,13 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
           )}
         </div>
       </div>
-    </motion.div>
+    </Reorder.Item>
   );
 };
 
 export const Projects = () => {
+  const [items, setItems] = useState(projects);
+
   return (
     <Section id="projects" className="py-24">
       <div className="w-full">
@@ -181,11 +188,15 @@ export const Projects = () => {
         </div>
 
         {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6 w-full">
-          {projects.map((proj, idx) => (
+        <Reorder.Group 
+          values={items} 
+          onReorder={setItems} 
+          className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6 w-full"
+        >
+          {items.map((proj, idx) => (
             <ProjectCard key={proj.title} project={proj} index={idx} />
           ))}
-        </div>
+        </Reorder.Group>
       </div>
     </Section>
   );

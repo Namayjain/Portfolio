@@ -5,9 +5,9 @@ import { motion } from "framer-motion";
 import { 
   SiReact, SiNextdotjs, SiJavascript, SiTypescript, SiTailwindcss, SiHtml5, SiFramer, 
   SiRubyonrails, SiPython, SiFlask, SiNodedotjs, 
-  SiGit, SiGithub, SiAppwrite, SiIpfs 
+  SiGit, SiGithub, SiAppwrite, SiIpfs, SiMysql, SiMongodb
 } from "react-icons/si";
-import { FaRobot, FaAws, FaCss3Alt } from "react-icons/fa";
+import { FaRobot, FaAws, FaCss3Alt, FaBrain, FaServer, FaBolt, FaFire, FaDatabase } from "react-icons/fa";
 
 const skillsData = [
   {
@@ -21,6 +21,8 @@ const skillsData = [
       { name: "HTML5", icon: SiHtml5, color: "text-[#E34F26]" },
       { name: "CSS3", icon: FaCss3Alt, color: "text-[#1572B6]" },
       { name: "Framer Motion", icon: SiFramer, color: "text-white" },
+      { name: "Stimulus.js", icon: FaBolt, color: "text-[#75D8D5]" },
+      { name: "Hotwire", icon: FaFire, color: "text-[#FF4A3C]" },
     ],
   },
   {
@@ -30,6 +32,9 @@ const skillsData = [
       { name: "Python", icon: SiPython, color: "text-[#3776AB]" },
       { name: "Flask", icon: SiFlask, color: "text-white" },
       { name: "Node.js", icon: SiNodedotjs, color: "text-[#339933]" },
+      { name: "MySQL", icon: SiMysql, color: "text-[#4479A1]" },
+      { name: "MongoDB", icon: SiMongodb, color: "text-[#47A248]" },
+      { name: "REST API", icon: FaServer, color: "text-purple-400" },
     ],
   },
   {
@@ -41,6 +46,8 @@ const skillsData = [
       { name: "Appwrite", icon: SiAppwrite, color: "text-[#F02E65]" },
       { name: "IPFS", icon: SiIpfs, color: "text-[#65C2CB]" },
       { name: "Machine Learning", icon: FaRobot, color: "text-purple-400" },
+      { name: "GenAI", icon: FaBrain, color: "text-[#10A37F]" },
+      { name: "RAG", icon: FaDatabase, color: "text-[#FFD700]" },
     ],
   },
 ];
